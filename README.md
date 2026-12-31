@@ -6,6 +6,14 @@ Orca Relay starts or reuses a Claude Code Remote Control session for a local Orc
 
 Use a Mac with Python 3.9 or later at `/usr/bin/python3`, a local Orca bot, Herdr and Claude Code. Sign in to Claude Code with Remote Control available. The manager uses the Python standard library. It expects Herdr to support `agent start` and Claude Code to support `agents --json` and `--remote-control`.
 
+Clone this repository or download [the latest Git bundle](https://github.com/DickyChant/orca-relay/releases/latest/download/orca-relay.bundle) and [its checksum](https://github.com/DickyChant/orca-relay/releases/latest/download/SHA256SUMS) into the same folder. To install from the downloaded files, verify the checksum and clone the bundle first.
+
+```sh
+shasum -a 256 -c SHA256SUMS
+git clone orca-relay.bundle orca-relay
+cd orca-relay
+```
+
 Run these commands from the repository root.
 
 ```sh
@@ -64,3 +72,9 @@ Run the offline tests without contacting any agent.
 ```
 
 Run `/usr/bin/python3 -B install.py --unlink` to remove only the links pointing to this checkout. It preserves existing sessions, local state and bot settings.
+
+## Release a bundle
+
+Run `scripts/build-bundle.sh` for a local snapshot of the current commit. It creates a standalone Git bundle, clones it, checks the history and runs the tests from that clone. The files land in `dist/`. Only the committed history reachable from the selected commit is included.
+
+The [bundle workflow](.github/workflows/bundle.yml) runs on pull requests, pushes to `main` and manual runs. To publish a GitHub Release, commit the new `VERSION` in `relay.py` and push the matching tag. For example, for version `1.2.3` run `git tag v1.2.3` and `git push origin v1.2.3`. Only a successful version-tag push publishes the tested bundle and checksum.

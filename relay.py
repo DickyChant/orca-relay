@@ -19,7 +19,7 @@ import uuid
 HOME = Path.home()
 STATE = HOME / ".local/state/orca-relay"
 BOTS = HOME / ".orca/bots"
-VERSION = "1.0"
+VERSION = "1.0.0"
 IDLE = {"idle", "done"}
 POLICY = (
     "This session is a dedicated relay for one Orca bot. Forward only explicitly "
