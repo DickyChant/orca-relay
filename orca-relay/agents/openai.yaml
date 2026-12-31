@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orca Relay"
+  short_description: "Start or reuse a bot’s Claude Remote Control relay"
+  default_prompt: "Use $orca-relay to check or start this Orca bot’s Claude relay."
